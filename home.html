@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/styles-dash.css" />
+    <link rel="stylesheet" href="css/styles-dash-m.css" />
+  </head>
+  <body class="home-body">
+    <div class="sides-container">
+      <div class="sidebar">
+        <img src="img/logo.png" class="logo" alt="Expense Tracker Logo" />
+        <a href="">
+          <div class="nav-container active">
+            <img src="img/home.svg" alt="Home" class="nav-icon svg" />
+            <h3 class="nav-text">Home</h3>
+          </div>
+        </a>
+        <a href="expenses.html">
+          <div class="nav-container">
+            <img src="img/credit2.svg" alt="Expenses" class="nav-icon svg" />
+            <h3 class="nav-text">Expenses</h3>
+          </div>
+        </a>
+        <div class="nav-container daynight-container">
+          <img src="img/moon.svg" alt="Moon" class="daynight-icon svg" />
+          <h3 class="nav-text">Toggle Theme</h3>
+        </div>
+
+        <a href="login.html">
+          <div class="nav-container">
+            <img src="img/avatar-15.png" alt="Log Out" class="nav-icon" />
+            <h3 class="nav-text" id="user-name-display">Demo User</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="dashboard">
+        <div class="upper">
+          <div class="upper-container left">
+            <h1 class="main-header" id="monthly-budget">₱ 0.00</h1>
+            <div class="edit" id="edit-icon">
+              <img src="img/edit.svg" alt="Edit" class="edit-icon" />
+            </div>
+            <h2 class="subheader">Monthly Budget</h2>
+
+            <h1 class="main-header" id="monthly-income">₱ 0.00</h1>
+            <h2 class="subheader">Monthly Income</h2>
+
+            <h1 class="main-header" id="monthly-savings">₱ 0.00</h1>
+            <h2 class="subheader">Monthly Savings</h2>
+          </div>
+
+          <div class="upper-container right">
+            <h1 class="main-header">Recent Expenses</h1>
+            <table class="recent-table">
+              <tbody id="recent-expenses-body">
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+            <a href="expenses.html" class="see-expenses">See All Expenses</a>
+          </div>
+        </div>
+
+        <div class="lower">
+          <div class="lower-container">
+            <h1 class="main-header lower-header">Expenses Breakdown</h1>
+            <table class="categ-table">
+              <thead>
+                <tr>
+                  <th>Categories</th>
+                  <th></th>
+                  <th>Limit</th>
+                  <th>Expenses</th>
+                  <th></th>
+                </tr>
+              </thead>
+            </table>
+            <div class="body-container">
+              <table class="categ-table-body">
+                <tbody id="categories-body">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+            <table class="categ-table-total">
+              <tbody>
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td id="total-limit">₱ 0.00</td>
+                  <td id="total-expenses">₱ 0.00</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modals kept but made front-end only (no backend calls) -->
+    <div class="modal-container">
+      <div class="modal" id="budget-modal">
+        <div class="modal-content">
+          <form id="budget-form">
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th>Finances</th>
+                  <th></th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+            </table>
+            <div class="budget-body-container">
+              <table class="budget-table-body">
+                <tbody id="budget-body">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+            <table class="budget-table-total">
+              <tbody>
+                <tr>
+                  <td></td>
+                  <td>Total: ₱</td>
+                  <td id="total-budget">0.00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="buttons-container">
+              <button type="button" class="button" id="add-button">Add</button>
+              <button type="submit" class="button purple">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal" id="add-modal" style="display: none;">
+        <div class="modal-content-small">
+          <form id="add-category-form">
+            <table class="add-table">
+              <thead>
+                <tr>
+                  <th>Category Name</th>
+                  <th>Budget Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="text" name="categName" placeholder="Type Here" required /></td>
+                  <td><input type="number" name="categBudget" placeholder="Enter a Number" required /></td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>
+                    <button type="submit" class="button" id="add-category-button">
+                      Add Category
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/scripts.js"></script>
+    <script src="js/fake-dashboard.js"></script>
+    <script src="js/fake.js"></script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #e4f9f5;
+}
+main {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------- CONTAINER ---------- */
+#center-box {
+    border-radius: 15px;
+    text-align: center;
+    width: 380px;
+    height: 470px;
+    background-color: #323232;
+}
+
+.mobile-logo{
+    display:none;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Horizontally center */
+    align-items: center; /* Vertically center */
+    gap: 12px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group.button {
+    margin-top: 75px;
+}
+
+.logo {
+    display: block;
+    margin: auto auto 10px auto;
+    padding-top: 10px;
+    max-width: 160px;
+    height: auto;
+}
+
+input {
+    width: 320px;
+    padding: 8px;
+    font-size: 16px;
+    border: none;
+    border-bottom: 4px solid gray;
+    background-color: #f4f4f4;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #a9e78d;
+    background-color: #fff;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.2);
+}
+
+.signup {
+    font-size: 14px;
+    color: #666;
+}
+
+/* ---------- LOGIN BUTTON ---------- */
+button {
+    width: 340px;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    background-color: #a9e78d;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button:hover {
+    background-color: #56c85c;
+}
+
+/* ---------- FORWARD BUTTON (TO SIGN UP) ---------- */
+.signup {
+    margin: 10px 0 0 0;
+    color: white;
+    font-size: 18px;
+}
+.signup a {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+.signup a:hover {
+    text-decoration: none;
+}
+.signup a:after {
+    content: ' >';
+    transition:margin-left 0.3s ease;
+}
+.signup a:hover:after {
+    margin-left: 5px;
+}
+
+/* ---------- BACK BUTTON (TO HOME) ---------- */
+.back-button {
+    margin: 65px 300px 0 0;
+}
+.back-button a {
+    text-decoration: none;
+    color: #a9e78d;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+.back-button a:before {
+    content: '< ';
+    transition: margin-right 0.3s ease;
+}
+.back-button a:hover:before {
+    margin-right: 5px;
+}
+
+/* ---------- DARK MODE ---------- */
+body.dark-mode {
+    background-color: black;
+}
+.dark-mode #center-box {
+    background-color: #e4f9f5;
+}
+.dark-mode :focus {
+    border-color: #a09ae3;
+}
+.dark-mode .forgotpass, .dark-mode .signup, .dark-mode .signup a, .dark-mode .back-button a{
+    color: black;
+}
+.dark-mode button {
+    color: white;
+    background-color: #a09ae3;
+}
+.dark-mode button:hover {
+    background-color: #9e56c8;
+}
+
+@media screen and (min-width: 425px) and (max-width: 767px) {
+    #center-box{
+        border-radius: 18px;
+        text-align: center;
+        width: 435px;
+        height: 635px;
+        background-color: #ffffff;
+    }
+
+    input{
+        background-color: #fafeff;
+        color:#696969;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    form{
+        gap: 0px;
+        padding:125px;
+    }
+
+    .form-group{
+        padding-top: 40px;
+    }
+
+    .logo{
+        display: none;
+    }
+
+    .forgotpass{
+        color:#696969;
+        font-size: 13px;
+        padding: 10px;
+        width: 110px;
+        margin-top: 10px;
+
+    }
+
+    .signup a{
+        color:black;
+    }
+    .signup{
+        padding-top: 20px;
+        color:black;
+        width:200px;
+        font-size: 16px;
+    }
+    .back-button {
+        position: relative;
+    }
+    
+    .back-button a {
+        position: absolute;
+        bottom: 480px;
+        right:-20px;
+        margin-left: 100px;
+        color: black;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+        width: auto;
+        max-width: 200px;
+        white-space: nowrap;
+    }
+    
+    
+    b{
+        font-size: 16px;
+    }
+
+    .mobile-logo-container{
+        display: flex;
+        position:relative;
+        width: 100%;
+        height: 10%;
+        justify-content: center;
+        margin: 50px 0;
+    }
+    
+    .mobile-logo {
+        width: 160px;
+        height: 75px;
+        display: block;
+    }
+
+    body {
+        background-color: #000000;
+    }
+
+    main {
+        display: block;
+    }
+}

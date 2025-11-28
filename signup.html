@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="css/styles-signup.css">
+</head> 
+<body>
+    <main>
+        <section class="left-section">
+            <div class="mobile-logo-container">
+                <img src="img/logo.png" alt="Expense Tracker Logo" class="mobile-logo">
+            </div>
+            
+            <div class="left-box">
+                <img src="img/logo.png" alt="Expense Tracker Logo" class="logo">
+                <form action="signup.php" method="post"> <!-- form action to signup.php (yung backend) -->
+                    <div class="form-group">
+                        <label for="name"></label>
+                        <input type="text" id="name" name="name" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"></label>
+                        <input type="email" id="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">    
+                        <label for="password"></label>
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group button">
+                        <button type="submit">Sign Up</button>
+                    </div>
+
+                    <div class="back-button">
+                    <a href="login.html">Login</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="right-section">
+            <div class="right-box">
+                <img src="img/man.png" alt="Quote" class="picture">
+            </div>
+        </section>
+    </main>
+
+    <script src="js/scripts-loginsignup.js"></script>
+</body>
+</html>

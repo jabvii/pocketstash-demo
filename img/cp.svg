@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fafeff;
+        stroke: #fafeff;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 5px;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M168,16c53.977,0,117.126,1,170,1,30.13,0,56,32.153,56,59V404c0,45.218-31.489,67-60,67H171c-41.444,0-67-25.369-67-69,0-106.972,1-285.558,1-326C105,48.658,126.61,16,168,16ZM142,366H356V81l-1-1H143l-1,1V366Zm66,45c0,6-.333,13,0,19h81V411H208Z"/>
+</svg>

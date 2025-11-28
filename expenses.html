@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses</title>
+    <link rel="stylesheet" href="css/styles-dash.css">
+    <link rel="stylesheet" href="css/styles-expenses.css">
+    <link rel="stylesheet" href="css/styles-expenses-m.css">
+</head>
+
+<body>
+    <div class="sides-container">
+        <div class="sidebar">
+            <img src="img/logo.png" class="logo" alt="Expense Tracker Logo">
+            <a href="home.html">
+                <div class="nav-container">
+                    <img src="img/home.svg" alt="Home" class="nav-icon svg">
+                    <h3 class="nav-text">Home</h3>
+                </div>
+            </a>
+            <a href="expenses.html">
+                <div class="nav-container active">
+                    <img src="img/credit2.svg" alt="Expenses" class="nav-icon svg">
+                    <h3 class="nav-text">Expenses</h3>
+                </div>
+            </a>
+            <div class="nav-container daynight-container">
+                <img src="img/moon.svg" alt="Moon" class="daynight-icon svg">
+                <h3 class="nav-text">Toggle Theme</h3>
+            </div>
+            <a href="login.php">
+                <div class="nav-container">
+                    <img src="img/avatar-15.png" alt="Log Out" class="nav-icon">
+                    <h3 class="nav-text"><?php echo htmlspecialchars($user['name']); ?></h3>
+                </div>
+            </a>
+        </div>
+        <div class="main-content-expenses">
+            <div class="expenses-container">
+                <div class="expenses-header">
+                    <div class="expenses-total">
+                        <div class="expenses-title">EXPENSES</div>
+                        <div class="total-amount">₱<?php echo number_format($totalExpenses, 2); ?></div>
+                    </div>
+                    <div class="btn-container">
+                        <form method="POST" action="">
+                        </form>
+                    </div>
+                </div>
+                <div class="expenses-table">
+                    <table>
+                        <colgroup>
+                            <col style="width: 50%;">
+                            <col style="width: 16.67%;">
+                            <col style="width: 16.67%;">
+                            <col style="width: 16.67%;">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseTableBody">
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="footer-buttons">
+                    <button class="print-btn" id="printBtn">Print</button>
+                    <button class="add-btn" id="addBtn">Add Expense</button>
+                </div>
+            </div>
+            <div class="add-modal" id="addModal">
+                <div class="modal-container">
+                    <div class="modal-header">Add Expense</div>
+                    <div class="input-container">
+                        <form method="POST">
+                            <div class="modal-select">
+                                <label>
+                                    <select name="category" required>
+                                        <option disabled selected>Category</option>
+
+                                    </select>
+                                </label>
+                            </div>
+                            <input type="text" id="date" class="date-input" name="date" placeholder="Date (mm/dd/yyyy)" maxlength="10" required>
+                            <input type="number" id="price" class="price-input" name="price" placeholder="Price" required>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    document.getElementById('printBtn').addEventListener('click', function() {
+        const expenseTableBody = document.getElementById('expenseTableBody').cloneNode(true);
+
+        expenseTableBody.querySelectorAll('.del-icon').forEach(icon => icon.remove());
+
+        const printWindow = window.open('', '', 'width=800,height=600');
+        printWindow.document.write('<html><head><title>Print Expenses</title>');
+        printWindow.document.write('<link rel="stylesheet" href="css/styles-dash.css">');
+        printWindow.document.write('<link rel="stylesheet" href="css/styles-expenses.css">'); 
+        printWindow.document.write('</head><body>');
+        printWindow.document.write('<h2>Expenses</h2>'); 
+        printWindow.document.write('<table><tbody>' + expenseTableBody.innerHTML + '</tbody></table>');
+        printWindow.document.write('</body></html>');
+
+        printWindow.document.close(); 
+        printWindow.focus(); 
+        printWindow.print(); 
+        printWindow.close(); 
+    });
+    </script>
+    <script src="js/scripts-expenses.js"></script>
+    <script src="js/fake.js"></script>
+</body>
+
+</html>

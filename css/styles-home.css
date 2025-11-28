@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+html body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    height: 80%
+}
+
+.home-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.header, .right-container, .daynight-container, a, .signin-container, .half {
+    display: flex;
+    align-items: center;
+}
+
+.header {
+    width: 100%;
+    height: 10%;
+    background-color: #fafeff;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.logo {
+    height: 100%;
+    aspect-ratio: 1.5/1;
+    object-fit: contain;
+}
+.logo img {
+    width: 100%;
+    height: 100%;
+}
+
+.right-container {
+    height: 100%;
+    gap: 10px
+}
+
+.daynight-container {
+    height: 50%;
+    aspect-ratio: 1/1;
+    background-color: #131414;
+    border-radius: 15px;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.daynight-container:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.daynight-icon {
+    width: 75%;
+    height: 75%;
+    transition: filter 0.3s ease, opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.daynight-icon.fade-out {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.signin-container {
+    height: 100%;
+    padding: 0 10px;
+    border-radius: 20px;
+    gap: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.signin-container:hover {
+    background-color: #131414;
+}
+
+.signin-container:hover .signin {
+    color: #fafeff;
+}
+
+.guest-icon {
+    height: 100%;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+}
+
+.signin {
+    display: inline;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(10px, 3vh, 28px);
+}
+
+.middle {
+    position: relative;
+    width: 100%;
+    height: 40%;
+}
+
+.half {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    justify-content: center;
+    background-image: linear-gradient(to right, #a9e78d 65%, transparent);
+    z-index: 1;
+    top: 0;
+    left: 0;
+    transition: background-image 0.3s ease;
+}
+
+.home-image {
+    position: absolute;
+    width: 80%;
+    height: 100%;
+    object-fit: none;
+    object-position: 100% 100%;
+    top: 0;
+    right: 0;
+}
+
+.motto {
+    width: 400px;
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+}
+
+.footer {
+    width: 100%;
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.feature-container {
+    width: 25%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: clamp(20px, 5vh, 50px) 50px 0 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-icon {
+    width: 50%;
+    aspect-ratio: 1/1;
+    filter: brightness(0) saturate(100%) invert(0%) sepia(93%) saturate(0%) hue-rotate(234deg) brightness(96%) contrast(107%);
+    transition: filter 0.3s ease;
+}
+
+.feature-header {
+    margin: 0;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(14px, 3vh, 24px);;
+    text-align: center;
+}
+
+.feature-text {
+    margin: 0;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(10px, 2vh, 20px);;
+    text-align: justify;
+}
+
+.header, .footer {
+    transition: background-color 0.3s ease;
+}
+
+.btm-footer{
+    display: none;
+}
+
+/*
+    pasundan nalang format nung mga darkmode para gumana yung js code
+    matic na dapat magsshow as dark mode yung site pagkaload kung sinet as darkmode ni user
+*/
+
+.dark-mode .header, .dark-mode .footer {
+    background-color: #131414;
+}
+
+.dark-mode .daynight-container {
+    background-color: #fafeff;
+}
+
+.dark-mode .half {
+    background-image: linear-gradient(to right, #a09ae3 65%, transparent);
+}
+
+.dark-mode .daynight-container:hover {
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.3);
+}
+
+.signin, .feature-header, .feature-text {
+    transition: color 0.3s ease;
+}
+
+.dark-mode .signin, .dark-mode .feature-header, .dark-mode .feature-text {
+    color: #fafeff;
+}
+
+.dark-mode .feature-icon {
+    filter: unset;
+}
+
+.dark-mode .daynight-icon {
+    filter: brightness(0) saturate(100%) invert(0%) sepia(93%) saturate(0%) hue-rotate(234deg) brightness(96%) contrast(107%);
+}
+
+.dark-mode .signin-container:hover {
+    background-color: #fafeff;
+}
+
+.dark-mode .signin-container:hover .signin {
+    color: #131414;
+}
+
+
+@media only screen and (min-width: 425px) and (max-width: 767px){
+    .header {
+        height: 7vh;
+        background-color: #a9e78d;
+        justify-content: center;
+        border-bottom: 1px solid black;
+    }
+
+    .header > .right-container{
+        display: none;
+    }
+
+    .middle {
+        height: 25%;
+    }
+    .half {
+        width: 70%;
+    }
+    .motto {
+        font-size: 14px;
+        margin-left: 40px;
+    }
+    .home-image {
+        object-fit: cover;
+    }
+
+    .footer{
+        flex-direction: column;
+        justify-content: flex-start;
+        height: 75%;
+        padding-top: 20px;
+        gap: 0px;
+    }
+    
+    .feature-container {
+        width: 90%;
+        box-sizing: content-box;
+        padding: 0;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .feature-icon{
+        width: 20%;
+    }
+
+    .feature-header {
+        width: fit-content;
+        padding: 10px;
+        border-radius: 25px;
+        background-color: #a9e78d;
+    }
+
+    .dark-mode .feature-header {
+        background-color: #a09ae3;
+    }
+    
+    .feature-text {
+        width: fit-content;
+        font-size: clamp(10px, 2vh, 13px);;
+        padding: 2% 5% 0 0;
+    }
+
+    .btm-footer{
+        background-color: #a9e78d;
+        display:flex;
+        width: 100%;
+        height: 7vh;
+        justify-content: center;
+    }
+
+    .dark-mode .btm-footer {
+        background-color:  #a09ae3;
+    }
+}
